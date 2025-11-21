@@ -1,0 +1,288 @@
+/* CSS默认样式设置*/
+@import "modern-normalize";
+
+:root {
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, figure, p, ol, ul {
+  margin: 0;
+}
+
+ol[role="list"], ul[role="list"] {
+  list-style: none;
+  padding-inline: 0;
+}
+
+h1, h2, h3, h4, h5 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* 变量设置 */
+:root{
+  --main-color-one:white;
+  --main-color-two:deepskyblue;
+  --main-color-three: ghostwhite;
+}
+
+/*主要结构布局*/
+.container{
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr 4fr;
+  grid-template-columns: 1fr 3fr;
+}
+
+header{
+  background-color: var(--main-color-one);
+}
+
+
+.sidebar{
+  background-color: var(--main-color-two);
+  grid-row: 1 / -1;
+}
+
+main{
+  background-color: var(--main-color-three);
+}
+
+/* sidebar的结构和样式 */
+.sidebar{
+  z-index: 2;
+  padding: 0%;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  box-shadow: 5px 0 5px gray;
+}
+
+.sidebar ul{
+  padding-right: 5vw;
+  padding-left: 0;
+  width: 100%;
+}
+
+.sidebar li{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 1vh;
+}
+
+.sidebar img{
+  height: 4vh;
+}
+
+.sidebar p{
+  font-size: 2vw;
+  margin-right: 4vw;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 1vw;
+  padding-right: 0;
+}
+
+.logo img {
+  height: 5vh;
+}
+
+.logo p {
+  font-size: 3vw;
+  font-weight: bold;
+  margin: 0;
+}
+
+.sidSecondLineLink{
+  margin-top: 5vh;
+}
+
+/* header的结构和样式 */
+header{
+  z-index: 1;
+  padding: 2vw;
+  display: flex;
+  flex-direction: column;
+  box-shadow:0 5px 5px gray;
+}
+
+.headFirstLine, .headSecondLine{
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.headFirstLine > div, .headSecondLine > div{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon{
+  height: 3vh;
+}
+
+.headFirstLine input[type="text"]{
+  width: 40vw;
+  height: 3vh;
+  border-radius: 10px;
+  background-color: gainsboro;
+}
+
+.headimg{
+  border-radius: 50%;
+}
+
+.headFirstLine .headimg{
+  height: 3vh;
+  width: 3vh;
+}
+
+.show p{
+  font-size: 3vh;
+}
+
+.headSecondLine .headimg{
+  height: 6vh;
+  width: 6vh;
+}
+
+.headSecondLine button{
+  border-radius: 5px;
+  background-color: var(--main-color-two);
+  height: 4vh;
+  width: 6vw;
+  margin: 0 1vw;
+}
+
+.greet p{
+  font-size: 2vh;
+  margin-bottom: -9px;
+}
+
+.greet h1{
+  font-size: 3vh;
+}
+
+/* main部分结构 */
+main{
+  gap: 10px;
+  padding: 0 3vw;
+  padding-bottom: 3vw;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 5fr 3fr;
+}
+
+.project{
+  grid-row: 1 / -1;
+  grid-column: 1;
+}
+
+.announcements{
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.trending{
+  grid-row: 2;
+  grid-column: 2;
+}
+
+main h1{
+  font-size: 2vw;
+}
+
+/* project部分结构和样式 */
+.project{
+  gap: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 3vw 1fr 1fr 1fr;
+}
+
+.project > h1{
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+
+.projectCard{
+  position: relative;
+  margin: 1vw;
+  padding: 0.5vw;
+  background-color: var(--main-color-one);
+  box-shadow: 5px 5px 5px gray;
+  border-left: 6px solid gold;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.projectCard > .operate{
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  justify-self: end;
+  justify-content: end;
+  background-color: aqua;
+}
+
+.projectCard h2{
+  position: relative;
+  bottom: 4vh;
+  font-size: 2vh;
+}
+
+.projectCard p{
+  position: relative;
+  bottom: 4vh;
+}
+
+.operate img{
+  width: 3vh;
+  margin: 1vh;
+}
+
+/* announcements和trending部分结构和样式 */
+.announcements, .trending{
+  display: flex;
+  flex-direction: column;
+  height: 8vh;
+}
+
+
+
+.announcementsCard, .trendingCard{
+  flex: 1;
+  border-bottom: 2px solid darkgrey;
+  padding: 1vw;
+  background-color: var(--main-color-one);
+}
+
+.announcements > h1, .trending > h1{
+  margin-bottom: 2vh;
+}
+
+.announcementsCard h2, .trending h2{
+  font-size: 2vh;
+}
